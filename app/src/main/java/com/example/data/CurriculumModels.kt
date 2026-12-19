@@ -2,6 +2,7 @@ package com.example.data
 
 enum class LanguageId(
     val code: String,
+    val fileExtension: String,
     val displayName: String,
     val shortBadge: String,
     val accentHex: Long,
@@ -13,6 +14,7 @@ enum class LanguageId(
 ) {
     C(
         code = "c",
+        fileExtension = "c",
         displayName = "Langage C",
         shortBadge = "C",
         accentHex = 0xFF60A5FA,
@@ -24,6 +26,7 @@ enum class LanguageId(
     ),
     PYTHON(
         code = "python",
+        fileExtension = "py",
         displayName = "Python",
         shortBadge = "PY",
         accentHex = 0xFFFBBF24,
@@ -35,6 +38,7 @@ enum class LanguageId(
     ),
     PHP(
         code = "php",
+        fileExtension = "php",
         displayName = "PHP",
         shortBadge = "PHP",
         accentHex = 0xFFA78BFA,
@@ -46,6 +50,7 @@ enum class LanguageId(
     ),
     JAVA(
         code = "java",
+        fileExtension = "java",
         displayName = "Java",
         shortBadge = "JV",
         accentHex = 0xFFFB923C,
@@ -57,6 +62,7 @@ enum class LanguageId(
     ),
     JAVASCRIPT(
         code = "javascript",
+        fileExtension = "js",
         displayName = "JavaScript",
         shortBadge = "JS",
         accentHex = 0xFFEAB308,
@@ -65,6 +71,30 @@ enum class LanguageId(
         estimatedMinutes = 69,
         description = "Dominez ES6+ et le web moderne : const/let, closures, déstructuration, ?./??, map/filter/reduce, DOM, localStorage et async/await.",
         syntaxChips = listOf("=>", "{", "}", "(", ")", "const", "===", "`", ";", ".")
+    ),
+    MERISE(
+        code = "merise",
+        fileExtension = "sql",
+        displayName = "Merise & SQL",
+        shortBadge = "MR",
+        accentHex = 0xFF2DD4BF,
+        tagline = "MCD, MLD, MPD et requêtes SQL",
+        level = "Complet",
+        estimatedMinutes = 75,
+        description = "Concevez des bases de données solides avec Merise (dictionnaire, MCD, cardinalités, MLD, 1FN/2FN/3FN) et implémentez-les en SQL (DDL, JOIN, HAVING, transactions).",
+        syntaxChips = listOf("SELECT", "JOIN", "ON", "PRIMARY KEY", "FOREIGN KEY", "REFERENCES", "HAVING", "COMMIT;", "(", ")")
+    ),
+    SDA(
+        code = "sda",
+        fileExtension = "c",
+        displayName = "SD Avancées (C)",
+        shortBadge = "SDA",
+        accentHex = 0xFFF472B6,
+        tagline = "Listes, arbres, graphes et Big-O en C",
+        level = "Avancé",
+        estimatedMinutes = 80,
+        description = "Maîtrisez les structures de données avancées en langage C : complexité Big-O, listes chaînées, piles/files circulaires, ABR/AVL, tas, hachage et graphes (DFS/BFS/Dijkstra).",
+        syntaxChips = listOf("->", "*", ";", "(", ")", "%", "/", "free(", "NULL", "dist[")
     );
 
     companion object {

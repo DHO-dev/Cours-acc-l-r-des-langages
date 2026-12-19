@@ -9,21 +9,27 @@ object CurriculumCatalog {
             CurriculumPython.lessons +
             CurriculumPhp.lessons +
             CurriculumJava.lessons +
-            CurriculumJavaScript.lessons
+            CurriculumJavaScript.lessons +
+            CurriculumMerise.lessons +
+            CurriculumSda.lessons
 
     val allExercises: List<ExerciseItem> =
         CurriculumC.exercises +
             CurriculumPython.exercises +
             CurriculumPhp.exercises +
             CurriculumJava.exercises +
-            CurriculumJavaScript.exercises
+            CurriculumJavaScript.exercises +
+            CurriculumMerise.exercises +
+            CurriculumSda.exercises
 
     val allQuizzes: List<QuizQuestion> =
         CurriculumC.quizzes +
             CurriculumPython.quizzes +
             CurriculumPhp.quizzes +
             CurriculumJava.quizzes +
-            CurriculumJavaScript.quizzes
+            CurriculumJavaScript.quizzes +
+            CurriculumMerise.quizzes +
+            CurriculumSda.quizzes
 
     fun lessonsFor(languageId: LanguageId): List<LessonContent> =
         allLessons.filter { it.languageId == languageId }.sortedBy { it.orderIndex }

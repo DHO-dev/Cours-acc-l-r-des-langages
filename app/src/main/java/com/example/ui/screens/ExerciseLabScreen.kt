@@ -193,7 +193,7 @@ fun ExerciseLabScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "exercice.${exercise.languageId.code}",
+                                text = "exercice.${exercise.languageId.fileExtension}",
                                 fontFamily = JetBrainsMonoFontFamily,
                                 fontSize = 12.sp,
                                 color = accent

@@ -1,6 +1,6 @@
 {
   "name": "CodeSprint",
-  "description": "Cours accéléré hors ligne pour C, Python, PHP, Java et JavaScript avec exercices pratiques, quiz interactifs et suivi multi-utilisateurs.",
+  "description": "Cours accélérés complets hors ligne : C, Python, PHP, Java, JavaScript, Merise & SQL et Structures de Données Avancées (C) avec exercices, quiz et suivi multi-utilisateurs.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

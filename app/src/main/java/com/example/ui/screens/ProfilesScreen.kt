@@ -238,7 +238,7 @@ fun ProfilesScreen(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Tous les cours (C, Python, PHP, Java, JavaScript), exercices, quiz et progressions utilisateurs sont enregistrés localement sur cet appareil. Aucune connexion Internet ni compte externe requis.",
+                                text = "Tous les cours (C, Python, PHP, Java, JavaScript, Merise & SQL, SD Avancées en C), exercices, quiz et progressions utilisateurs sont enregistrés localement sur cet appareil. Aucune connexion Internet ni compte externe requis.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

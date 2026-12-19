@@ -180,7 +180,7 @@ fun DashboardScreen(
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     Text(
-                        text = "5 langages",
+                        text = "${uiState.languageStats.size} parcours",
                         fontFamily = JetBrainsMonoFontFamily,
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant

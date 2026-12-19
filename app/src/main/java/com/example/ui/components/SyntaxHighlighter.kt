@@ -15,13 +15,26 @@ import com.example.ui.theme.CodeVariable
 
 object SyntaxHighlighter {
 
+    private val cKeywords = setOf(
+        "int", "float", "double", "char", "void", "const", "return", "if", "else",
+        "for", "while", "do", "switch", "case", "break", "continue", "default",
+        "typedef", "struct", "enum", "sizeof", "unsigned", "long", "NULL",
+        "malloc", "calloc", "realloc", "free", "fopen", "fclose"
+    )
+
+    private val sqlKeywords = setOf(
+        "SELECT", "FROM", "WHERE", "JOIN", "INNER", "LEFT", "RIGHT", "CROSS", "ON",
+        "GROUP", "BY", "HAVING", "ORDER", "ASC", "DESC", "AS", "COUNT", "SUM", "AVG",
+        "MIN", "MAX", "CREATE", "TABLE", "VIEW", "INDEX", "ALTER", "DROP", "PRIMARY",
+        "KEY", "FOREIGN", "REFERENCES", "UNIQUE", "NOT", "NULL", "CHECK", "DEFAULT",
+        "CONSTRAINT", "AUTO_INCREMENT", "DELETE", "CASCADE", "RESTRICT", "INSERT",
+        "INTO", "VALUES", "UPDATE", "SET", "BEGIN", "COMMIT", "ROLLBACK", "AND", "OR",
+        "IS", "CURRENT_DATE"
+    )
+
     private val commonKeywords = mapOf(
-        LanguageId.C to setOf(
-            "int", "float", "double", "char", "void", "const", "return", "if", "else",
-            "for", "while", "do", "switch", "case", "break", "continue", "default",
-            "typedef", "struct", "enum", "sizeof", "unsigned", "long", "NULL",
-            "malloc", "calloc", "realloc", "free", "fopen", "fclose"
-        ),
+        LanguageId.C to cKeywords,
+        LanguageId.SDA to cKeywords,
         LanguageId.PYTHON to setOf(
             "def", "class", "return", "if", "elif", "else", "for", "while", "in", "and",
             "or", "not", "True", "False", "None", "import", "from", "self", "super",
@@ -45,7 +58,8 @@ object SyntaxHighlighter {
             "async", "await", "try", "catch", "finally", "throw", "true", "false",
             "null", "undefined", "new", "typeof", "console", "Promise", "fetch",
             "document", "localStorage", "JSON", "Object", "Number"
-        )
+        ),
+        LanguageId.MERISE to sqlKeywords
     )
 
     private val commonTypes = setOf(
@@ -54,15 +68,20 @@ object SyntaxHighlighter {
         "Executors", "Future", "IOException", "NumberFormatException", "IllegalArgumentException",
         "Joueur", "Apprenant", "Niveau", "FILE", "Compte", "Etudiant", "Notifiable",
         "EmailNotifier", "Employe", "Dev", "Cours", "Utilisateur", "Langage", "LangageWeb",
-        "PDO", "Math", "Error"
+        "PDO", "Math", "Error",
+        // Types SDA (C)
+        "Noeud", "DNoeud", "NoeudAbr", "Pile", "File", "Arete", "Graphe", "size_t",
+        // Types SQL (Merise)
+        "INT", "VARCHAR", "DATE", "DECIMAL", "BOOLEAN", "TEXT", "BIGINT", "CHAR"
     )
 
     private val tokenRegex = Regex(
-        """(//[^\n]*|#include[^\n]*|\#[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(\$\w+)|(\b\d+(?:\.\d+)?f?\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)"""
+        """(//[^\n]*|--[^\n]*|#include[^\n]*|\#[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(\$\w+)|(\b\d+(?:\.\d+)?f?\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)"""
     )
 
     fun highlight(code: String, languageId: LanguageId): AnnotatedString {
         val keywords = commonKeywords[languageId].orEmpty()
+        val isSql = languageId == LanguageId.MERISE
         return buildAnnotatedString {
             append(code)
             addStyle(SpanStyle(color = CodeTextDefault), 0, code.length)
@@ -90,13 +109,14 @@ object SyntaxHighlighter {
                         addStyle(SpanStyle(color = CodeNumber), range.first, range.last + 1)
                     }
                     word != null -> {
+                        val token = if (isSql) word.value.uppercase() else word.value
                         when {
-                            word.value in keywords -> addStyle(
+                            token in keywords -> addStyle(
                                 SpanStyle(color = CodeKeyword, fontWeight = FontWeight.Medium),
                                 range.first,
                                 range.last + 1
                             )
-                            word.value in commonTypes -> addStyle(
+                            token in commonTypes -> addStyle(
                                 SpanStyle(color = CodeType),
                                 range.first,
                                 range.last + 1
