@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">CodeSprint</string>
+    <string name="offline_badge">100% Hors ligne</string>
+    <string name="tab_courses">Cours</string>
+    <string name="tab_practice">Pratique</string>
+    <string name="tab_progress">Progrès</string>
+    <string name="tab_profiles">Profils</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "CodeSprint",
+  "description": "Cours accéléré hors ligne pour C, Python, PHP, Java et JavaScript avec exercices pratiques, quiz interactifs et suivi multi-utilisateurs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
